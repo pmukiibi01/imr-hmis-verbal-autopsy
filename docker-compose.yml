@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  imr-hmis:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./output:/app/output
+    environment:
+      - R_HOME=/usr/local/lib/R
+      - PYTHONPATH=/app
+    command: python3 app.py
+
+  rstudio:
+    image: rocker/rstudio:4.3.2
+    ports:
+      - "8787:8787"
+    volumes:
+      - ./:/home/rstudio/imr-hmis
+    environment:
+      - PASSWORD=imr2024
+    depends_on:
+      - imr-hmis
